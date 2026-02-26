@@ -1,0 +1,9 @@
+<div class="menu-container">
+  <h3 class="menu-title">Menu</h3>
+  <div class="menu-items">
+    <app-menu-item 
+      *ngFor="let item of menuItems" 
+      [menuItem]="item">
+    </app-menu-item>
+  </div>
+</div>
