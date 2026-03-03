@@ -1,7 +1,10 @@
 <div class="app-container">
-  <app-menu class="sidebar"></app-menu>
+  <app-menu 
+    class="sidebar"
+    (categorySelected)="onCategorySelected($event)">  
+  </app-menu>
   <div class="main-area">
-    <app-header class="header"></app-header>
-    <app-main-content class="content"></app-main-content>
+    <app-header></app-header>
+    <app-main-content [selectedCategory]="selectedCategory"></app-main-content>  
   </div>
 </div>

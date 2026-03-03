@@ -1,3 +1,6 @@
-<button class="menu-button" (click)="onButtonClick()">
-  {{ menuItem.label }}
+<button 
+  class="menu-button" 
+  [class.active]="isActive"
+  (click)="handleClick()">
+  {{ category }}
 </button>

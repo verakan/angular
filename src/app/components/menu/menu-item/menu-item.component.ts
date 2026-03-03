@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -8,10 +8,12 @@ import { CommonModule } from '@angular/common';
   templateUrl: './menu-item.component.html',
   styleUrls: ['./menu-item.component.css']
 })
-export class MenuItemComponent {  // Убедитесь, что класс экспортируется
-  @Input() menuItem: { id: number; label: string } = { id: 0, label: '' };
+export class MenuItemComponent {
+  @Input() category: string = '';
+  @Input() isActive: boolean = false;
+  @Output() onSelect = new EventEmitter<void>();
 
-  onButtonClick(): void {
-    console.log(`Кнопка "${this.menuItem.label}" была нажата!`);
+  handleClick(): void {
+    this.onSelect.emit();
   }
 }
