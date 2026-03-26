@@ -1,0 +1,13 @@
+<div class="book-card">
+  <div class="book-cover">
+    <img [src]="book.coverUrl" [alt]="book.title">
+  </div>
+  <div class="book-info">
+    <h3 class="book-title">{{ book.title }}</h3>
+    <p class="book-author">{{ book.author }}</p>
+    <div class="book-details">
+      <span class="book-year">{{ book.year }}</span>
+      <span class="book-genre">{{ book.genre }}</span>
+    </div>
+  </div>
+</div>
