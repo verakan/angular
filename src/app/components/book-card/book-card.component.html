@@ -1,13 +1,28 @@
-<div class="book-card">
+<div class="book-card" (click)="onCardClick()">
   <div class="book-cover">
     <img [src]="book.coverUrl" [alt]="book.title">
   </div>
+  
   <div class="book-info">
-    <h3 class="book-title">{{ book.title }}</h3>
-    <p class="book-author">{{ book.author }}</p>
-    <div class="book-details">
-      <span class="book-year">{{ book.year }}</span>
-      <span class="book-genre">{{ book.genre }}</span>
-    </div>
+    <ng-container *ngIf="hasCustomContent; else defaultContent">
+      <ng-container *ngTemplateOutlet="customContent; context: { $implicit: book }"></ng-container>
+    </ng-container>
+    
+    <ng-template #defaultContent>
+      <h3 class="book-title">{{ book.title }}</h3>
+      <p class="book-author">{{ book.author }}</p>
+      <div class="book-details">
+        <span class="book-year">{{ book.year }}</span>
+        <span class="book-genre">{{ book.genre }}</span>
+      </div>
+      <div class="book-rating">
+        <span class="stars">{{ getRatingStars(book.rating) }}</span>
+        <span class="rating-value">{{ book.rating }}</span>
+      </div>
+      
+      <span *appIfHighRating="book.rating" class="high-rating-star">
+        ⭐ Высокий рейтинг!
+      </span>
+    </ng-template>
   </div>
 </div>

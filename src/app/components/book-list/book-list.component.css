@@ -1,5 +1,7 @@
 .book-list-container {
   padding: 20px;
+  height: 80vh;        
+  overflow-y: auto; 
 }
 
 .list-header {

@@ -1,7 +1,6 @@
 <div class="book-list-container">
   <div class="list-header">
     <h2>Список книг ({{ displayBooks.length }})</h2>
-    
     <button class="settings-toggle" (click)="toggleSettings()">
       {{ showSettings ? 'Скрыть' : 'Показать' }} настройки
     </button>
@@ -9,26 +8,44 @@
 
   <div class="settings-panel" *ngIf="showSettings">
     <h3>Настройки</h3>
-    
     <div class="sort-section">
       <button class="sort-button" (click)="toggleSort()">
         Сортировать по имени {{ sortAscending ? '↑' : '↓' }}
       </button>
-      
       <button class="sort-button" (click)="sortByYear()">
         Сортировать по году
       </button>
     </div>
   </div>
 
-  <div class="books-grid">
+  <!-- ng-template для пустого состояния -->
+  <ng-template #emptyState>
+    <div class="empty-state">
+      <h3>Книги не найдены</h3>
+      <p>В выбранной категории нет книг</p>
+    </div>
+  </ng-template>
+
+  <!-- Пример кастомного шаблона для карточки -->
+  <ng-template #customBookCard let-book>
+    <div class="custom-card-content">
+      <h3>{{ book.title }}</h3>
+      <div class="custom-rating">
+        <span *ngFor="let star of [1,2,3,4,5]">
+          ⭐
+        </span>
+        <span class="custom-rating-value">({{ book.rating }})</span>
+      </div>
+      <p class="custom-author"> {{ book.author }}</p>
+    </div>
+  </ng-template>
+
+  <!-- Сетка книг -->
+  <div class="books-grid" *ngIf="displayBooks.length > 0; else emptyState">
     <app-book-card 
       *ngFor="let book of displayBooks; trackBy: trackByBookId"
-      [book]="book">
+      [book]="book"
+      (cardClick)="openBookDetails($event)">
     </app-book-card>
-  </div>
-
-  <div class="no-books" *ngIf="displayBooks.length === 0">
-    Книги не найдены
   </div>
 </div>

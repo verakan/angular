@@ -1,7 +1,8 @@
-import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges, ViewContainerRef, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { BookCardComponent } from '../book-card/book-card.component';
 import { BOOKS_MOCK, Book } from '../../mocks/books.mock';
+import { DialogService } from '../../services/dialog';  // ← без .service
 
 @Component({
   selector: 'app-book-list',
@@ -10,14 +11,23 @@ import { BOOKS_MOCK, Book } from '../../mocks/books.mock';
   templateUrl: './book-list.component.html',
   styleUrls: ['./book-list.component.css']
 })
-export class BookListComponent implements OnChanges {
-  @Input() selectedCategory: string = 'Все'; 
+export class BookListComponent implements OnChanges, AfterViewInit {
+  @Input() selectedCategory: string = 'Все';
   
   private originalBooks: Book[] = BOOKS_MOCK;
   displayBooks: Book[] = [...BOOKS_MOCK];
   
   sortAscending: boolean = true;
   showSettings: boolean = false;
+
+  constructor(
+    private dialogService: DialogService,
+    private viewContainerRef: ViewContainerRef
+  ) {}
+
+  ngAfterViewInit(): void {
+    this.dialogService.setViewContainerRef(this.viewContainerRef);
+  }
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['selectedCategory']) {
@@ -29,20 +39,18 @@ export class BookListComponent implements OnChanges {
     return book.id;
   }
 
+  openBookDetails(book: Book): void {
+    console.log('Клик по книге:', book.title);
+    this.dialogService.openBookDetails(book);
+  }
 
   filterByCategory(category: string): void {
-    console.log('Фильтрация по категории:', category);
-    
     if (category === 'Все') {
       this.displayBooks = [...this.originalBooks];
     } else {
-      this.displayBooks = this.originalBooks.filter(book => 
-        book.genre === category
-      );
+      this.displayBooks = this.originalBooks.filter(book => book.genre === category);
     }
-    
-    console.log('Найдено книг:', this.displayBooks.length);
-    this.sortBooks(); 
+    this.sortBooks();
   }
 
   toggleSort(): void {
