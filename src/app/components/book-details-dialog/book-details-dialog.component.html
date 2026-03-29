@@ -1,0 +1,36 @@
+<div class="dialog-overlay" (click)="onOverlayClick()">
+  <div class="dialog-container" (click)="onContainerClick($event)">
+    <button class="close-button" (click)="onClose()">✕</button>
+    
+    <div class="dialog-content" *ngIf="book">
+      <div class="book-cover-large">
+        <img [src]="book.coverUrl" [alt]="book.title">
+      </div>
+      
+      <div class="book-info-large">
+        <h2 class="book-title">{{ book.title }}</h2>
+        <p class="book-author">{{ book.author }}</p>
+        
+        <div class="book-details">
+          <div class="detail-item">
+            <span class="detail-label">Год издания:</span>
+            <span class="detail-value">{{ book.year }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Жанр:</span>
+            <span class="detail-value">{{ book.genre }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Рейтинг:</span>
+            <span class="detail-value">
+              <span class="stars">{{ getRatingStars(book.rating) }}</span>
+              ({{ book.rating }})
+            </span>
+          </div>
+        </div>
+        
+        <button class="close-dialog-btn" (click)="onClose()">Закрыть</button>
+      </div>
+    </div>
+  </div>
+</div>

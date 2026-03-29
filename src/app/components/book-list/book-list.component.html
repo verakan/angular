@@ -1,0 +1,43 @@
+<div class="book-list-container">
+  <div class="list-header">
+    <div class="header-left">
+      <h2>Список книг ({{ displayBooks().length }})</h2>
+      <div class="favorite-badge" *ngIf="favoriteCount() > 0">
+        Избранное: {{ favoriteCount() }}
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="settings-toggle" (click)="toggleSettings()">
+        {{ showSettings ? 'Скрыть' : 'Показать' }} настройки
+      </button>
+    </div>
+  </div>
+
+  <div class="settings-panel" *ngIf="showSettings">
+    <h3>Сортировка</h3>
+    <div class="sort-section">
+      <button class="sort-button" (click)="sortBy('title')">
+        По названию {{ getSortIcon('title') }}
+      </button>
+      <button class="sort-button" (click)="sortBy('year')">
+        По году {{ getSortIcon('year') }}
+      </button>
+    </div>
+  </div>
+
+  <ng-template #emptyState>
+    <div class="empty-state">
+      <h3>Книги не найдены</h3>
+      <p>Попробуйте изменить параметры поиска или фильтрации</p>
+      <button class="reset-empty-btn" (click)="resetFilters()">Сбросить фильтры</button>
+    </div>
+  </ng-template>
+
+  <div class="books-grid" *ngIf="displayBooks().length > 0; else emptyState">
+    <app-book-card 
+      *ngFor="let book of displayBooks(); trackBy: trackByBookId"
+      [book]="book"
+      (cardClick)="openBookDetails($event)">
+    </app-book-card>
+  </div>
+</div>

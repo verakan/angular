@@ -1,0 +1,32 @@
+.menu-button {
+  width: 100%;
+  padding: 15px 20px;
+  background: none;
+  border: none;
+  color: #ecf0f1;
+  text-align: left;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.menu-button:hover {
+  background-color: #0e66be;
+  padding-left: 25px;
+}
+
+.menu-button.active {
+  background-color: #2980b9;
+  font-weight: 600;
+  border-left: 4px solid white;
+}
+
+.menu-button:active {
+  background-color: #1a6fb0;
+}
+
+.menu-button:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 2px #3498db;
+}

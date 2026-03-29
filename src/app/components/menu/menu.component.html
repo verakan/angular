@@ -1,0 +1,11 @@
+<div class="menu-container">
+  <h3 class="menu-title">Жанры</h3>
+  <div class="categories-menu">
+    <app-menu-item 
+      *ngFor="let category of categories"
+      [category]="category"
+      [isActive]="selectedCategory === category"
+      (onSelect)="selectCategory(category)">
+    </app-menu-item>
+  </div>
+</div>
