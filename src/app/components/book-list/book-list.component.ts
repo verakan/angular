@@ -1,38 +1,34 @@
-import { Component, Input, OnChanges, SimpleChanges, ViewContainerRef, AfterViewInit } from '@angular/core';
+import { Component, ViewContainerRef, AfterViewInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { BookCardComponent } from '../book-card/book-card.component';
-import { BOOKS_MOCK, Book } from '../../mocks/books.mock';
-import { DialogService } from '../../services/dialog';  // ← без .service
+import { BookService, SortField } from '../../services/book';
+import { DialogService } from '../../services/dialog';
+import { Book } from '../../mocks/books.mock';
 
 @Component({
   selector: 'app-book-list',
   standalone: true,
-  imports: [CommonModule, BookCardComponent],
+  imports: [CommonModule, FormsModule, BookCardComponent],
   templateUrl: './book-list.component.html',
   styleUrls: ['./book-list.component.css']
 })
-export class BookListComponent implements OnChanges, AfterViewInit {
-  @Input() selectedCategory: string = 'Все';
+export class BookListComponent implements AfterViewInit {
+  private bookService = inject(BookService);
+  private dialogService = inject(DialogService);
+  private viewContainerRef = inject(ViewContainerRef);
   
-  private originalBooks: Book[] = BOOKS_MOCK;
-  displayBooks: Book[] = [...BOOKS_MOCK];
+  // Подписываемся на сигналы из сервиса
+  displayBooks = this.bookService.books;
+  favoriteCount = this.bookService.favoriteCount;
+  currentSortField = this.bookService.currentSortField;
+  currentSortDirection = this.bookService.currentSortDirection;
   
-  sortAscending: boolean = true;
   showSettings: boolean = false;
-
-  constructor(
-    private dialogService: DialogService,
-    private viewContainerRef: ViewContainerRef
-  ) {}
+  searchQuery: string = '';
 
   ngAfterViewInit(): void {
     this.dialogService.setViewContainerRef(this.viewContainerRef);
-  }
-
-  ngOnChanges(changes: SimpleChanges): void {
-    if (changes['selectedCategory']) {
-      this.filterByCategory(this.selectedCategory);
-    }
   }
 
   trackByBookId(index: number, book: Book): number {
@@ -40,38 +36,25 @@ export class BookListComponent implements OnChanges, AfterViewInit {
   }
 
   openBookDetails(book: Book): void {
-    console.log('Клик по книге:', book.title);
+    this.bookService.selectBook(book);
     this.dialogService.openBookDetails(book);
   }
 
-  filterByCategory(category: string): void {
-    if (category === 'Все') {
-      this.displayBooks = [...this.originalBooks];
-    } else {
-      this.displayBooks = this.originalBooks.filter(book => book.genre === category);
-    }
-    this.sortBooks();
+  sortBy(field: SortField): void {
+    this.bookService.sortBy(field);
   }
 
-  toggleSort(): void {
-    this.sortAscending = !this.sortAscending;
-    this.sortBooks();
-  }
-
-  private sortBooks(): void {
-    this.displayBooks = [...this.displayBooks].sort((a, b) => {
-      const comparison = a.title.localeCompare(b.title);
-      return this.sortAscending ? comparison : -comparison;
-    });
+  getSortIcon(field: SortField): string {
+    if (this.currentSortField() !== field) return '';
+    return this.currentSortDirection() === 'asc' ? '↑' : '↓';
   }
 
   toggleSettings(): void {
     this.showSettings = !this.showSettings;
   }
 
-  sortByYear(): void {
-    this.displayBooks = [...this.displayBooks].sort((a, b) => {
-      return this.sortAscending ? a.year - b.year : b.year - a.year;
-    });
+  resetFilters(): void {
+    this.bookService.resetFilters();
+    this.searchQuery = '';
   }
 }

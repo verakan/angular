@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MenuComponent } from './components/menu/menu.component';
 import { HeaderComponent } from './components/header/header.component';
-import { MainContentComponent } from './components/main-content/main-content.component';  // Путь правильный?
+import { MainContentComponent } from './components/main-content/main-content.component';
 
 @Component({
   selector: 'app-root',
@@ -11,11 +11,4 @@ import { MainContentComponent } from './components/main-content/main-content.com
   templateUrl: './app.html',
   styleUrls: ['./app.css']
 })
-export class AppComponent {
-  selectedCategory: string = 'Все';
-
-  onCategorySelected(category: string): void {
-    this.selectedCategory = category;
-    console.log('AppComponent: выбран жанр', category);
-  }
-}
+export class AppComponent {}

@@ -1,20 +1,72 @@
+:host {
+  display: block;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
 .book-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   background: white;
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: all 0.3s ease;
   height: 100%;
-  max-width: 350px;
-  margin: 0 auto;
-  cursor: pointer;
 }
 
-.book-card:hover {
+/* Hover эффект через HostBinding */
+:host.hovered .book-card {
   transform: translateY(-8px);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  box-shadow: 0 12px 28px rgba(52, 152, 219, 0.4);
+  border: 2px solid #3498db;
+}
+
+/* Selected эффект через HostBinding */
+:host.selected .book-card {
+  background: linear-gradient(135deg, #fff, #e3f2fd);
+  border: 2px solid #2980b9;
+  box-shadow: 0 8px 20px rgba(41, 128, 185, 0.4);
+  transform: scale(1.02);
+}
+
+:host.selected .book-title {
+  color: #2980b9;
+}
+
+/* Иконка избранного */
+.favorite-icon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: white;
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  transition: all 0.3s;
+  z-index: 10;
+}
+
+.favorite-icon:hover {
+  transform: scale(1.1);
+}
+
+.favorite-icon.active {
+  animation: heartBeat 0.3s ease;
+}
+
+@keyframes heartBeat {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
 }
 
 .book-cover {
@@ -28,6 +80,11 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+:host.hovered .book-cover img {
+  transform: scale(1.05);
 }
 
 .book-info {
@@ -39,6 +96,7 @@
   font-size: 1.3rem;
   font-weight: 600;
   color: #2c3e50;
+  transition: color 0.3s ease;
 }
 
 .book-author {

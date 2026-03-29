@@ -9,6 +9,16 @@
   align-items: center;
   justify-content: center;
   z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .dialog-container {
@@ -20,6 +30,18 @@
   max-height: 90vh;
   overflow-y: auto;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 .close-button {
@@ -38,11 +60,13 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
+  transition: all 0.3s;
 }
 
 .close-button:hover {
   color: #e74c3c;
   background-color: rgba(0, 0, 0, 0.05);
+  transform: rotate(90deg);
 }
 
 .dialog-content {
@@ -61,6 +85,11 @@
   height: auto;
   border-radius: 12px;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.book-cover-large img:hover {
+  transform: scale(1.02);
 }
 
 .book-info-large {
@@ -113,7 +142,7 @@
 .close-dialog-btn {
   margin-top: 20px;
   padding: 12px 30px;
-  background-color: #3498db;
+  background: linear-gradient(135deg, #3498db, #2980b9);
   color: white;
   border: none;
   border-radius: 8px;
@@ -125,7 +154,25 @@
 }
 
 .close-dialog-btn:hover {
-  background-color: #2980b9;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+}
+
+.close-dialog-btn:active {
+  transform: translateY(0);
+}
+
+/* ESC подсказка */
+.esc-hint {
+  position: absolute;
+  bottom: 15px;
+  right: 20px;
+  font-size: 0.8rem;
+  color: #95a5a6;
+  background: #ecf0f1;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-family: monospace;
 }
 
 @media (max-width: 768px) {
@@ -147,5 +194,11 @@
   
   .book-author {
     text-align: center;
+  }
+  
+  .esc-hint {
+    bottom: 10px;
+    right: 10px;
+    font-size: 0.7rem;
   }
 }

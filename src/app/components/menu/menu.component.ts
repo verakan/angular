@@ -1,6 +1,7 @@
-import { Component, Output, EventEmitter } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MenuItemComponent } from './menu-item/menu-item.component';
+import { BookService } from '../../services/book';
 
 @Component({
   selector: 'app-menu',
@@ -10,7 +11,7 @@ import { MenuItemComponent } from './menu-item/menu-item.component';
   styleUrls: ['./menu.component.css']
 })
 export class MenuComponent {
-  @Output() categorySelected = new EventEmitter<string>();  
+  private bookService = inject(BookService);
   
   categories: string[] = [
     'Все',
@@ -24,11 +25,12 @@ export class MenuComponent {
     'Роман'
   ];
   
-  selectedCategory: string = 'Все';
+  get selectedCategory(): string {
+    return this.bookService.currentCategory();
+  }
 
   selectCategory(category: string): void {
-    this.selectedCategory = category;
-    this.categorySelected.emit(category);  
-    console.log('Выбрана категория:', category);
+    this.bookService.filterByCategory(category);
+    console.log(`Выбран жанр: ${category}`);
   }
 }

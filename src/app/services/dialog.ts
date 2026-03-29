@@ -23,6 +23,7 @@ export class DialogService {
 
     this.dialogRef = this.viewContainerRef.createComponent(BookDetailsDialogComponent);
     this.dialogRef.instance.book = book;
+    
     this.dialogRef.instance.close.subscribe(() => {
       this.closeDialog();
     });

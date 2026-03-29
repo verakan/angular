@@ -1,8 +1,8 @@
-<div class="dialog-overlay" (click)="onClose()">
-  <div class="dialog-container" (click)="$event.stopPropagation()">
+<div class="dialog-overlay" (click)="onOverlayClick()">
+  <div class="dialog-container" (click)="onContainerClick($event)">
     <button class="close-button" (click)="onClose()">✕</button>
     
-    <div class="dialog-content">
+    <div class="dialog-content" *ngIf="book">
       <div class="book-cover-large">
         <img [src]="book.coverUrl" [alt]="book.title">
       </div>
@@ -33,4 +33,4 @@
       </div>
     </div>
   </div>
-</div><p>book-details-dialog works!</p>
+</div>
